@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  @apply bg-ink-900 text-ink-100 font-sans antialiased;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+/* Numerical data uses tabular figures even in the sans stack. */
+.tnum, .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Component primitives */
+@layer components {
+  .surface {
+    @apply bg-ink-800 border border-white/[0.06] rounded-xl shadow-card;
+  }
+  .surface-hover {
+    @apply transition-all duration-DEFAULT ease-smooth hover:shadow-card-hover hover:border-white/[0.10];
+  }
+  .surface-padded {
+    @apply px-card-x py-card-y;
+  }
+  .divider-soft {
+    @apply border-white/[0.06];
+  }
+  .label {
+    @apply font-mono text-label uppercase text-ink-400;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 h-11 rounded-lg font-medium text-sm
+           bg-ink-100 text-ink-900
+           hover:bg-white transition-colors duration-DEFAULT ease-smooth
+           focus:outline-none focus:shadow-focus
+           disabled:bg-ink-700 disabled:text-ink-500 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-5 h-11 rounded-lg font-medium text-sm
+           bg-white/[0.06] text-ink-100 border border-white/[0.08]
+           hover:bg-white/[0.10] transition-colors duration-DEFAULT ease-smooth
+           focus:outline-none focus:shadow-focus;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           px-3 h-9 rounded-lg font-medium text-sm
+           text-ink-300 hover:text-ink-100 hover:bg-white/[0.04]
+           transition-colors duration-DEFAULT ease-smooth;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 px-2.5 h-6 rounded-full
+           text-[11px] font-medium border;
+  }
+  .pill-senior {
+    @apply pill border-senior-500/30 bg-senior-500/10 text-senior-400;
+  }
+  .pill-junior {
+    @apply pill border-junior-500/30 bg-junior-500/10 text-junior-400;
+  }
+  .pill-neutral {
+    @apply pill border-white/10 bg-white/[0.04] text-ink-300;
+  }
+  .input-base {
+    @apply w-full bg-transparent text-ink-100 placeholder:text-ink-500
+           focus:outline-none font-display tabular tracking-tight;
+  }
+  .field {
+    @apply surface surface-padded;
+  }
+  .row-grid {
+    @apply grid gap-3 sm:gap-4;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Focus visibility for keyboard users (a11y) */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(92,141,246,0.35);
+  border-radius: 6px;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}

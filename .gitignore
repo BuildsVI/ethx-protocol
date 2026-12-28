@@ -1,0 +1,53 @@
+# --- Solidity / Hardhat / Foundry build outputs ---
+node_modules/
+artifacts/
+cache/
+cache_hardhat/
+out/
+broadcast/
+typechain/
+typechain-types/
+
+# --- Secrets / local config ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+deployer-key.txt
+secrets.json
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Working zips / scratch ---
+ethx-protocol.zip
+ethr-protocol.zip
+preview.html
+preview/
+_build_preview.js
+_v3-*.png
+
+# --- Foundry cache ---
+.foundryrc
+
+# --- Coverage ---
+coverage/
+coverage.json
+lcov.info
+
+# --- Generated per-deploy artifacts ---
+# Produced by script/gen-frontend-addresses.js; copied into the frontend repo.
+# Regenerate after every deploy — do not commit stale addresses.
+frontend-addresses.json
